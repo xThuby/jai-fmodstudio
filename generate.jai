@@ -71,10 +71,15 @@ generate_bindings :: () -> bool {
             array_add(*opts.libraries, .{filename="fmod"});
             array_add(*opts.libraries, .{filename="fmodstudio"});
         } else #if OS == .MACOS {
-
             output_filename = "macos.jai";
 
             array_add(*library_search_paths, "bin/osx");
+            array_add(*opts.libraries, .{filename="libfmod"});
+            array_add(*opts.libraries, .{filename="libfmodstudio"});
+        } else #if OS == .LINUX {
+            output_filename = "linux.jai";
+
+            array_add(*library_search_paths, "bin/linux");
             array_add(*opts.libraries, .{filename="libfmod"});
             array_add(*opts.libraries, .{filename="libfmodstudio"});
         }
