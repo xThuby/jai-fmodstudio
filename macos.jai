@@ -3980,5 +3980,14 @@ Studio_CommandReplay_SetUserData :: (replay: *FMOD_STUDIO_COMMANDREPLAY, userdat
 
 #scope_file
 
+#import "Compiler";
+
+#run {
+    options := get_build_options();
+    array_add(*options.additional_linker_arguments, "-rpath");
+    array_add(*options.additional_linker_arguments, tprint("%bin/osx", #filepath));
+    set_build_options(options);
+}
+
 libfmod :: #library "bin/osx/libfmod";
 libfmodstudio :: #library "bin/osx/libfmodstudio";
