@@ -227,6 +227,8 @@ my_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration_Vis
 }
 
 WINDOWS_FOOTER :: #string EOS
+fmod :: #library,no_dll "bin/win/fmod";
+fmodstudio :: #library,no_dll "bin/win/fmodstudio";
 EOS
 
 MACOS_FOOTER :: #string EOS
