@@ -67,11 +67,20 @@ generate_bindings :: () -> bool {
         #if OS == .WINDOWS {
             output_filename = "windows.jai";
 
+            WINDOWS_FOOTER :: #string EOS
+            EOS
+
+            header = WINDOWS_HEADER;
+            footer = WINDOWS_FOOTER;
             array_add(*library_search_paths, "bin/win");
             array_add(*opts.libraries, .{filename="fmod"});
             array_add(*opts.libraries, .{filename="fmodstudio"});
         } else #if OS == .MACOS {
             output_filename = "macos.jai";
+
+            header = MACOS_HEADER;
+            footer = MACOS_FOOTER;
+            generate_library_declarations = false;
 
             array_add(*library_search_paths, "bin/osx");
             array_add(*opts.libraries, .{filename="libfmod"});
@@ -79,6 +88,8 @@ generate_bindings :: () -> bool {
         } else #if OS == .LINUX {
             output_filename = "linux.jai";
 
+            header = LINUX_HEADER;
+            footer = LINUX_FOOTER;
             array_add(*library_search_paths, "bin/linux");
             array_add(*opts.libraries, .{filename="libfmod"});
             array_add(*opts.libraries, .{filename="libfmodstudio"});
@@ -104,7 +115,8 @@ generate_bindings :: () -> bool {
         //array_add(*strip_prefixes, "FMOD_STUDIO");
         //array_add(*strip_prefixes, "FMOD");
 
-        header = HEADER;
+        header = sprint("%\n%", header, COMMON_HEADER);
+        footer = sprint("%\n\n//\n// Common footer\n//\n\n%", footer, COMMON_FOOTER);
 
         strip_enum_prefixes = false;
         generate_compile_time_struct_checks = false;
@@ -214,7 +226,31 @@ my_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration_Vis
     return .RECURSE;
 }
 
-HEADER :: #string EOF
+WINDOWS_FOOTER :: #string EOS
+EOS
+
+MACOS_FOOTER :: #string EOS
+libfmod :: #library "bin/osx/libfmod";
+libfmodstudio :: #library,no_dll "bin/osx/libfmodstudio";
+EOS
+
+LINUX_FOOTER :: #string EOS
+EOS
+
+COMMON_FOOTER :: #string EOS
+EOS
+
+
+WINDOWS_HEADER :: #string EOS
+EOS
+
+MACOS_HEADER :: #string EOS
+EOS
+
+LINUX_HEADER :: #string EOS
+EOS
+
+COMMON_HEADER :: #string EOF
 /*
 File=fmod_errors.h
 */

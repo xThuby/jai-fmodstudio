@@ -3,6 +3,7 @@
 //
 // jai generate.jai
 //
+
 /*
 File=fmod_errors.h
 */
@@ -3981,4 +3982,10 @@ Studio_CommandReplay_SetUserData :: (replay: *FMOD_STUDIO_COMMANDREPLAY, userdat
 #scope_file
 
 libfmod :: #library "bin/osx/libfmod";
-libfmodstudio :: #library "bin/osx/libfmodstudio";
+libfmodstudio :: #library,no_dll "bin/osx/libfmodstudio";
+
+
+//
+// Common footer
+//
+
