@@ -67,11 +67,10 @@ generate_bindings :: () -> bool {
         #if OS == .WINDOWS {
             output_filename = "windows.jai";
 
-            WINDOWS_FOOTER :: #string EOS
-            EOS
-
             header = WINDOWS_HEADER;
             footer = WINDOWS_FOOTER;
+            generate_library_declarations = false;
+
             array_add(*library_search_paths, "bin/win");
             array_add(*opts.libraries, .{filename="fmod"});
             array_add(*opts.libraries, .{filename="fmodstudio"});

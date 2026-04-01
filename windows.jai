@@ -3981,8 +3981,8 @@ Studio_CommandReplay_SetUserData :: (replay: *FMOD_STUDIO_COMMANDREPLAY, userdat
 
 #scope_file
 
-fmod :: #library "bin/win/fmod";
-fmodstudio :: #library "bin/win/fmodstudio";
+fmod :: #library,no_dll "bin/win/fmod";
+fmodstudio :: #library,no_dll "bin/win/fmodstudio";
 
 
 //
